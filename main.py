@@ -60,7 +60,7 @@ def shortest_path(grid, h, w, start, goal):
         for idx in frontier:
             for off in offs:
                 j = idx + off
-                if dist_self[j] < 0 and grid[j] != WALL:
+                if grid[j] != WALL and dist_self[j] < 0:
                     dist_self[j] = nd
                     add(j)
                     if dist_other[j] >= 0:
