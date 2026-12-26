@@ -31,8 +31,8 @@ def shortest_path(grid, h, w, start, goal):
     start = (start // w + 1) * W + 1 + (start % w)
     goal = (goal // w + 1) * W + 1 + (goal % w)
     n = W * (h + 2)
-    dist_f = array('i', [-1]) * n
-    dist_b = array('i', [-1]) * n
+    dist_f = [-1] * n
+    dist_b = [-1] * n
     front = [start]
     back = [goal]
     dist_f[start] = 0
