@@ -33,7 +33,6 @@ def shortest_path(grid, h, w, start, goal):
     n = W * (h + 2)
     dist_f = array('i', [-1]) * n
     dist_b = array('i', [-1]) * n
-    offs = (-W, W, -1, 1)
     front = [start]
     back = [goal]
     dist_f[start] = 0
@@ -57,16 +56,32 @@ def shortest_path(grid, h, w, start, goal):
         nxt = []
         add = nxt.append
         nd = d_self + 1
+        _g = grid; _ds = dist_self; _do = dist_other
         for idx in frontier:
-            for off in offs:
-                j = idx + off
-                if grid[j] != WALL and dist_self[j] < 0:
-                    dist_self[j] = nd
-                    add(j)
-                    if dist_other[j] >= 0:
-                        cand = nd + dist_other[j]
-                        if best < 0 or cand < best:
-                            best = cand
+            j = idx - W
+            if _g[j] != WALL and _ds[j] < 0:
+                _ds[j] = nd; add(j)
+                if _do[j] >= 0:
+                    cand = nd + _do[j]
+                    if best < 0 or cand < best: best = cand
+            j = idx + W
+            if _g[j] != WALL and _ds[j] < 0:
+                _ds[j] = nd; add(j)
+                if _do[j] >= 0:
+                    cand = nd + _do[j]
+                    if best < 0 or cand < best: best = cand
+            j = idx - 1
+            if _g[j] != WALL and _ds[j] < 0:
+                _ds[j] = nd; add(j)
+                if _do[j] >= 0:
+                    cand = nd + _do[j]
+                    if best < 0 or cand < best: best = cand
+            j = idx + 1
+            if _g[j] != WALL and _ds[j] < 0:
+                _ds[j] = nd; add(j)
+                if _do[j] >= 0:
+                    cand = nd + _do[j]
+                    if best < 0 or cand < best: best = cand
         if from_front:
             front = nxt
             df = nd
