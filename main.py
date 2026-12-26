@@ -33,6 +33,7 @@ def shortest_path(grid, h, w, start, goal):
     n = W * (h + 2)
     dist_f = array('i', [-1]) * n
     dist_b = array('i', [-1]) * n
+    offs = (-W, W, -1, 1)
     front = [start]
     back = [goal]
     dist_f[start] = 0
@@ -57,7 +58,8 @@ def shortest_path(grid, h, w, start, goal):
         add = nxt.append
         nd = d_self + 1
         for idx in frontier:
-            for j in (idx - W, idx + W, idx - 1, idx + 1):
+            for off in offs:
+                j = idx + off
                 if dist_self[j] < 0 and grid[j] != WALL:
                     dist_self[j] = nd
                     add(j)
