@@ -22,7 +22,15 @@ def shortest_path(grid, h, w, start, goal):
     """grid: flat bytes of length h * w. start/goal: flat indices."""
     if start == goal:
         return 0
-    n = h * w
+    # Pad with a wall border so BFS needs no edge checks.
+    W = w + 2
+    padded = bytearray(b"#" * (W * (h + 2)))
+    for r in range(h):
+        padded[(r + 1) * W + 1:(r + 1) * W + 1 + w] = grid[r * w:(r + 1) * w]
+    grid = bytes(padded)
+    start = (start // w + 1) * W + 1 + (start % w)
+    goal = (goal // w + 1) * W + 1 + (goal % w)
+    n = W * (h + 2)
     dist_f = array('i', [-1]) * n
     dist_b = array('i', [-1]) * n
     front = [start]
@@ -42,9 +50,6 @@ def shortest_path(grid, h, w, start, goal):
             dist_self, dist_other = dist_b, dist_f
             frontier, d_self = back, db
             from_front = False
-        # Any meeting found at the next level has length >= d_self+1+d_other_min,
-        # where d_other_min is the distance of the shallowest other cell;
-        # once d_self + d_other_frontier + 1 >= best, this side is done.
         d_other = db if from_front else df
         if best != -1 and d_self + d_other + 1 >= best:
             break
@@ -52,36 +57,7 @@ def shortest_path(grid, h, w, start, goal):
         add = nxt.append
         nd = d_self + 1
         for idx in frontier:
-            r, c = divmod(idx, w)
-            if r > 0:
-                j = idx - w
-                if dist_self[j] < 0 and grid[j] != WALL:
-                    dist_self[j] = nd
-                    add(j)
-                    if dist_other[j] >= 0:
-                        cand = nd + dist_other[j]
-                        if best < 0 or cand < best:
-                            best = cand
-            if r + 1 < h:
-                j = idx + w
-                if dist_self[j] < 0 and grid[j] != WALL:
-                    dist_self[j] = nd
-                    add(j)
-                    if dist_other[j] >= 0:
-                        cand = nd + dist_other[j]
-                        if best < 0 or cand < best:
-                            best = cand
-            if c > 0:
-                j = idx - 1
-                if dist_self[j] < 0 and grid[j] != WALL:
-                    dist_self[j] = nd
-                    add(j)
-                    if dist_other[j] >= 0:
-                        cand = nd + dist_other[j]
-                        if best < 0 or cand < best:
-                            best = cand
-            if c + 1 < w:
-                j = idx + 1
+            for j in (idx - W, idx + W, idx - 1, idx + 1):
                 if dist_self[j] < 0 and grid[j] != WALL:
                     dist_self[j] = nd
                     add(j)
