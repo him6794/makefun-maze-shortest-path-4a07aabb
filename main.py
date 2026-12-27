@@ -59,25 +59,25 @@ def shortest_path(grid, h, w, start, goal):
         _g = grid; _ds = dist_self; _do = dist_other
         for idx in frontier:
             j = idx - W
-            if _g[j] != WALL and _ds[j] < 0:
+            if _ds[j] < 0 and _g[j] != WALL:
                 _ds[j] = nd; add(j)
                 if _do[j] >= 0:
                     cand = nd + _do[j]
                     if best < 0 or cand < best: best = cand
             j = idx + W
-            if _g[j] != WALL and _ds[j] < 0:
+            if _ds[j] < 0 and _g[j] != WALL:
                 _ds[j] = nd; add(j)
                 if _do[j] >= 0:
                     cand = nd + _do[j]
                     if best < 0 or cand < best: best = cand
             j = idx - 1
-            if _g[j] != WALL and _ds[j] < 0:
+            if _ds[j] < 0 and _g[j] != WALL:
                 _ds[j] = nd; add(j)
                 if _do[j] >= 0:
                     cand = nd + _do[j]
                     if best < 0 or cand < best: best = cand
             j = idx + 1
-            if _g[j] != WALL and _ds[j] < 0:
+            if _ds[j] < 0 and _g[j] != WALL:
                 _ds[j] = nd; add(j)
                 if _do[j] >= 0:
                     cand = nd + _do[j]
